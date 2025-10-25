@@ -1,0 +1,28 @@
+<div style="text-align:center; margin-top:20px;">
+<input
+  [(ngModel)]="searchText"
+  (keyup.enter)="buscarPokemon()"
+  placeholder="Buscar Pokémon (ej: pikachu)"
+  style="padding:8px; width:60%; border-radius:8px; border:1px solid #ccc;"
+/>
+<button (click)="buscarPokemon()" style="padding:8px 12px; margin-left:8px; background:#ffcc00; border:none; border-radius:8px; cursor:pointer;">
+  🔍
+</button>
+</div>
+
+<div *ngIf="loading" style="text-align:center; margin-top:12px;">Cargando...</div>
+<div *ngIf="errorMessage" style="color:red; text-align:center; margin-top:12px;">{{ errorMessage }}</div>
+
+<div *ngIf="pokemon" style="text-align:center; margin-top:20px; background:#f8f8f8; padding:16px; border-radius:10px; display:inline-block;">
+<h2 style="text-transform:capitalize; color:#0b57a4;">{{ pokemon.name }}</h2>
+
+<img *ngIf="pokemon.image" [src]="pokemon.image" [alt]="pokemon.name" width="150" style="background:white; border-radius:8px;" />
+
+<div style="margin-top:10px; text-align:left;">
+  <p><strong>Tipos:</strong> {{ getTipos() }}</p>
+  <p><strong>Habilidades:</strong> {{ getHabilidades() }}</p>
+  <p><strong>Altura:</strong> {{ pokemon.height ? (pokemon.height / 10) + ' m' : '—' }}</p>
+  <p><strong>Peso:</strong> {{ pokemon.weight ? (pokemon.weight / 10) + ' kg' : '—' }}</p>
+  <p><strong>Especie:</strong> {{ pokemon.species || '—' }}</p>
+</div>
+</div>

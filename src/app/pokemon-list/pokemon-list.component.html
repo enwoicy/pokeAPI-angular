@@ -1,0 +1,10 @@
+<div *ngIf="errorMessage" style="color:red;text-align:center;">
+{{ errorMessage }}
+</div>
+
+<div *ngIf="pokemonList.length > 0" style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;">
+<div *ngFor="let p of pokemonList" style="text-align:center;background:#f7f7f7;border-radius:12px;padding:10px;width:120px;">
+  <h4>{{ p.name | titlecase }}</h4>
+  <img [src]="'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + p.url.split('/')[6] + '.png'" width="100" height="100" />
+</div>
+</div>

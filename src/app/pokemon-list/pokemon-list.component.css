@@ -1,0 +1,6 @@
+.list-root { max-width:600px; margin:10px auto; }
+button { padding:8px 10px; background:#ffd54f; border:none; border-radius:6px; cursor:pointer; margin-bottom:8px; }
+.items { margin-top:12px; }
+.item { margin-bottom:18px; font-weight:700; }
+.item img { width:64px; height:64px; display:block; margin-top:6px; }
+.error { color:red; }
